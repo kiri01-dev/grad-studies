@@ -49,6 +49,8 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 10px}th{
 .sub{border-top:1px solid var(--rule);background:var(--p1)}
 .sub[hidden]{display:none}
 .sub a{font-size:14.5px;padding:11px 10px 9px}
+.sub a.all{color:var(--ink);font-weight:650;font-size:15px}
+.sub .sep{flex:0 0 1px;background:#b9c1cc;margin:9px 10px}
 @media(min-width:900px){.navs{position:sticky;top:0;z-index:5}}
 @media(max-width:760px){.tabs a{padding:12px 10px 10px}#main-tabs a.core{font-size:16px;padding:14px 11px 11px}#main-tabs a.aux{font-size:13.5px;padding-top:15px}#main-tabs a.end{margin-left:6px}#main-tabs .sep{margin:12px 6px}}
 </style>
@@ -66,7 +68,8 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 10px}th{
 </div>
 <div class="sub" id="field-tabs" hidden>
 <div class="wrap"><nav class="scroll tabs" aria-label="Fields">
-<a href="#fields">Side by side</a>
+<a href="#fields" class="all">Compare all 7 fields</a>
+<span class="sep" aria-hidden="true"></span>
 <a href="#ml-ai">ML and AI</a>
 <a href="#analytics">Analytics and data science</a>
 <a href="#data-eng">Data engineering</a>
@@ -108,8 +111,10 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 10px}th{
 </style>
 <main>
 <style>
-main{padding:36px 0 80px}
-.by{color:var(--mu);font-size:15px;margin:0 0 12px}
+main{padding:36px 0 40px}
+.pagefoot{color:var(--mu);font-size:14px;padding:0 0 36px}
+.by{color:var(--mu);font-size:15px;margin:0 0 12px;max-width:none}
+.updated{white-space:nowrap}
 .lead{font-size:19px;line-height:1.55;color:var(--tx);margin:16px 0 8px;max-width:62ch}
 .dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .dec>div{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column}
@@ -232,7 +237,7 @@ main{padding:36px 0 80px}
 
 <section class="pane on" data-pane="summary">
 <div class="wrap">
-<p class="by">Prepared with Kiran · December 2026 · For a master's starting in autumn 2028</p>
+<p class="by">Prepared with Kiran · <span class="updated">Last updated 14 December 2026</span> · For a master's starting in autumn 2028</p>
 <h1>Your master's abroad: the choices ahead</h1>
 <p class="lead">This guide lays out the choices for a master's abroad and the evidence behind each. It doesn't make them for you: your internship, your trial projects, the offers you receive and what you want from life abroad will shape your path, and it can go many ways.</p>
 <div class="caveat">
@@ -304,7 +309,7 @@ main{padding:36px 0 80px}
 </style>
 <section class="pane" data-pane="fields" data-group="fields">
 <div class="wrap">
-<h2>The seven fields side by side</h2>
+<h2>Compare all seven fields</h2>
 <p class="lead">Your interest list was the starting point, not the boundary. Data science appears here as its own field, because experiments and decision science differ from reporting, and cloud is separate from security, because they are different jobs.</p>
 
 <h3>How the seven fields fit together</h3>
@@ -440,7 +445,7 @@ main{padding:36px 0 80px}
 </dl>
 
 <h4 class="subhd">How it scores on the five durability tests</h4>
-<p class="small">The tests are explained in <a href="#fields">The seven fields side by side</a>.</p>
+<p class="small">The tests are explained on <a href="#fields">Compare all 7 fields</a>.</p>
 <table class="stack dtest">
 <thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead>
 <tbody>
@@ -560,7 +565,7 @@ main{padding:36px 0 80px}
 </dl>
 
 <h4 class="subhd">How it scores on the five durability tests</h4>
-<p class="small">The tests are explained in <a href="#fields">The seven fields side by side</a>.</p>
+<p class="small">The tests are explained on <a href="#fields">Compare all 7 fields</a>.</p>
 <table class="stack dtest">
 <thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead>
 <tbody>
@@ -681,7 +686,7 @@ main{padding:36px 0 80px}
 </dl>
 
 <h4 class="subhd">How it scores on the five durability tests</h4>
-<p class="small">The tests are explained in <a href="#fields">The seven fields side by side</a>.</p>
+<p class="small">The tests are explained on <a href="#fields">Compare all 7 fields</a>.</p>
 <table class="stack dtest">
 <thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead>
 <tbody>
@@ -801,7 +806,7 @@ main{padding:36px 0 80px}
 </dl>
 
 <h4 class="subhd">How it scores on the five durability tests</h4>
-<p class="small">The tests are explained in <a href="#fields">The seven fields side by side</a>.</p>
+<p class="small">The tests are explained on <a href="#fields">Compare all 7 fields</a>.</p>
 <table class="stack dtest">
 <thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead>
 <tbody>
@@ -923,7 +928,7 @@ main{padding:36px 0 80px}
 </dl>
 
 <h4 class="subhd">How it scores on the five durability tests</h4>
-<p class="small">The tests are explained in <a href="#fields">The seven fields side by side</a>.</p>
+<p class="small">The tests are explained on <a href="#fields">Compare all 7 fields</a>.</p>
 <table class="stack dtest">
 <thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead>
 <tbody>
@@ -1043,7 +1048,7 @@ main{padding:36px 0 80px}
 </dl>
 
 <h4 class="subhd">How it scores on the five durability tests</h4>
-<p class="small">The tests are explained in <a href="#fields">The seven fields side by side</a>.</p>
+<p class="small">The tests are explained on <a href="#fields">Compare all 7 fields</a>.</p>
 <table class="stack dtest">
 <thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead>
 <tbody>
@@ -1166,7 +1171,7 @@ main{padding:36px 0 80px}
 </dl>
 
 <h4 class="subhd">How it scores on the five durability tests</h4>
-<p class="small">The tests are explained in <a href="#fields">The seven fields side by side</a>.</p>
+<p class="small">The tests are explained on <a href="#fields">Compare all 7 fields</a>.</p>
 <table class="stack dtest">
 <thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead>
 <tbody>
@@ -1715,6 +1720,7 @@ main{padding:36px 0 80px}
 
 
 </main>
+<footer class="pagefoot"><div class="wrap"><span class="updated">Last updated 14 December 2026</span></div></footer>
 
 <script>{
 const panes=[...document.querySelectorAll('.pane')];
