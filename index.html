@@ -27,6 +27,37 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 10px}th{
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.otab{margin:20px 0 4px;padding:12px 16px 14px;background:var(--p1);border-radius:10px;max-width:880px}
+.otab>p{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--mu)}
+.otab ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:none}
+.otab li{margin:0}
+.otab button{font:inherit;font-size:14.5px;line-height:1.3;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:6px 12px;cursor:pointer;text-align:left}
+.otab button:hover{border-color:var(--sky);color:var(--sky)}
+#toc{display:none}
+#toc>p{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--mu)}
+#toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+#toc li{margin:0}
+#toc ol button{display:block;width:100%;font:inherit;font-size:14px;line-height:1.35;color:var(--mu);background:none;border:0;border-left:3px solid transparent;margin-left:-2px;padding:6px 0 6px 12px;text-align:left;cursor:pointer}
+#toc ol button:hover{color:var(--ink)}
+#toc ol button.on{color:var(--ink);font-weight:600;border-left-color:var(--pk)}
+#toc .top{font:inherit;font-size:14px;color:var(--sky);background:none;border:0;padding:0;margin-top:14px;cursor:pointer}
+@media(min-width:1200px){body.has-toc .pane.on>.wrap{padding-right:calc(clamp(16px,4vw,40px) + 244px)}body.has-toc .otab{display:none}body.has-toc #toc{display:block;position:fixed;width:212px;overflow-y:auto;z-index:4}}
+#jump{position:fixed;right:14px;bottom:14px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#jump[hidden]{display:none}
+#jump .jbtns{display:flex;gap:8px}
+#jump .jbtns button{font:inherit;font-size:14.5px;font-weight:600;color:#fff;background:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:9px 16px;box-shadow:0 2px 10px rgba(15,20,25,.22);cursor:pointer}
+#jump .jbtns .jt{background:#fff;color:var(--ink);border-color:var(--rule)}
+#jump .jp{background:#fff;border:1px solid var(--rule);border-radius:12px;box-shadow:0 6px 24px rgba(15,20,25,.18);padding:10px 6px;max-height:60vh;overflow:auto;width:min(310px,calc(100vw - 28px))}
+#jump .jp[hidden]{display:none}
+#jump .jp p{margin:0 10px 6px;font-size:13.5px;font-weight:600;color:var(--mu)}
+#jump .jp ol{list-style:none;margin:0;padding:0}
+#jump .jp li{margin:0}
+#jump .jp button{display:block;width:100%;font:inherit;font-size:15px;line-height:1.35;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;color:var(--ink);cursor:pointer}
+#jump .jp button.on{background:var(--p1);font-weight:600}
+@media(min-width:1200px){body.has-toc #jump{display:none}}
+@media print{#toc,#jump,.otab{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -66,7 +97,7 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 10px}th{
 <a href="#sources" class="aux end">Sources</a>
 </nav>
 </div>
-<div class="sub" id="field-tabs" hidden>
+<div class="sub" id="field-tabs" data-group="fields" hidden>
 <div class="wrap"><nav class="scroll tabs" aria-label="Fields">
 <a href="#fields" class="all">Compare all 7 fields</a>
 <span class="sep" aria-hidden="true"></span>
@@ -77,6 +108,24 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 10px}th{
 <a href="#hci">HCI and design</a>
 <a href="#cloud">Cloud and platforms</a>
 <a href="#security">Security</a>
+</nav></div>
+</div>
+<div class="sub" id="programs-tabs" data-group="programs" hidden>
+<div class="wrap"><nav class="scroll tabs" aria-label="Programs">
+<a href="#programs" class="all">Compare programs</a>
+<span class="sep" aria-hidden="true"></span>
+<a href="#program-list">The ten programs</a>
+<a href="#applying">What applications ask for</a>
+<a href="#evidence">Evidence behind the ratings</a>
+</nav></div>
+</div>
+<div class="sub" id="timeline-tabs" data-group="timeline" hidden>
+<div class="wrap"><nav class="scroll tabs" aria-label="Timeline">
+<a href="#timeline" class="all">The July 2028 decision</a>
+<span class="sep" aria-hidden="true"></span>
+<a href="#plan-2027">Your 2027 plan</a>
+<a href="#near-manipal">Help near Manipal</a>
+<a href="#calendar">Calendar and paperwork</a>
 </nav></div>
 </div>
 </div>
@@ -294,7 +343,7 @@ main{padding:36px 0 40px}
 <li><span>November 2027 to June 2028</span><p>Apply for master's programs while taking part in campus placements, so you hold both kinds of offer.</p></li>
 <li><span>July 2028</span><p>Compare real offers and choose your path. Winter-deadline programs answer by spring; TUM and HPI answer over the summer, and TUM can answer after July if it invites you to its written test.</p></li>
 </ol>
-<p class="more"><a href="#timeline">Timeline and paperwork</a></p>
+<p class="more"><a href="#calendar">All dates to act on, in one calendar</a></p>
 </div>
 </section>
 
@@ -883,7 +932,7 @@ main{padding:36px 0 40px}
 </tbody>
 </table>
 <ul>
-<li><strong>TUM Information Systems:</strong> admits only graduates of a matching information systems bachelor, so it sits under Also considered on the Programs tab.</li>
+<li><strong>TUM Information Systems:</strong> admits only graduates of a matching information systems bachelor, so it sits under Also considered in <a href="#program-list">The ten programs</a>.</li>
 </ul>
 
 <h4 class="subhd">Employers to research</h4>
@@ -1278,6 +1327,7 @@ main{padding:36px 0 40px}
 .grid td.p span{display:block;color:var(--mu);font-size:13.5px;line-height:1.35;margin-top:2px}
 .grid td.p em{display:block;color:var(--pk);font-style:normal;font-size:13.5px;font-weight:600;margin-top:2px}
 .grid td.m{font-size:14.5px;color:var(--tx);vertical-align:middle}
+.grid td.m,.grid thead th:nth-last-child(-n+2){padding-left:14px}
 .r{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle}
 .r.f{background:var(--sky)}
 .r.b{background:linear-gradient(90deg,var(--sky) 50%,transparent 50%);border:1.5px solid var(--sky)}
@@ -1294,7 +1344,7 @@ main{padding:36px 0 40px}
 .ev p{font-size:15.5px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
 @media(max-width:760px){.shows{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="pane" data-pane="programs">
+<section class="pane" data-pane="programs" data-group="programs">
 <div class="wrap">
 <h2>Programs: fit, format and outcomes</h2>
 <p class="lead">To make the list, a program had to be English-taught, last two years or include a long internship, put ML or data engineering at its core, and add a business, innovation or industry component. The grid rates how deeply you could study each field inside each program. No program covers all seven fields, so your second field helps decide between them.</p>
@@ -1318,7 +1368,7 @@ main{padding:36px 0 40px}
 </tbody>
 </table>
 </div>
-<p class="small">Where you pick one track, major, specialisation or concentration, several full circles mean you choose one of them and take the rest as electives. Ranking weighs field fit, country and local job market; the program cards below give fees and admission checks. Employer rank is the university's place in the Global Employability University Ranking 2027, in which 15,665 employers in 40 countries named the universities whose graduates they rate most highly; 300 are ranked (<a href="https://www.emerging.fr/geurs/geurs-2027">Emerging and Times Higher Education</a>). It rates the whole university, not the program.</p>
+<p class="small">Where you pick one track, major, specialisation or concentration, several full circles mean you choose one of them and take the rest as electives. Ranking weighs field fit, country and local job market; the program cards under <a href="#program-list">The ten programs</a> give fees and admission checks. Employer rank is the university's place in the Global Employability University Ranking 2027, in which 15,665 employers in 40 countries named the universities whose graduates they rate most highly; 300 are ranked (<a href="https://www.emerging.fr/geurs/geurs-2027">Emerging and Times Higher Education</a>). It rates the whole university, not the program.</p>
 
 <h3>What the grid shows</h3>
 <div class="shows">
@@ -1364,8 +1414,14 @@ main{padding:36px 0 40px}
 <tr><td>ML + information systems</td><td>Mannheim Business Informatics; Twente Business Information Technology</td><td>Enterprise systems, process mining and architecture in full, with less ML depth</td></tr>
 </tbody>
 </table>
+<p class="next">Next: <a href="#program-list">The ten programs</a></p>
+</div>
+</section>
 
-<h3>The ten programs, in ranked order</h3>
+<section class="pane" data-pane="program-list" data-group="programs">
+<div class="wrap">
+<h2>The ten programs, in ranked order</h2>
+<p class="lead">Each card gives the format, the tuition for students from outside the EU and the main admission catch. The ranking weighs field fit, country and the local job market; the grid on <a href="#programs">Compare programs</a> shows the field fit.</p>
 <div class="pcards">
 <div class="pcard"><div class="phd"><span>1</span><b><a href="https://www.tum.de/en/studies/degree-programs/detail/data-engineering-and-analytics-master-of-science-msc">TUM Data Engineering and Analytics</a></b></div><dl><dt>Format</dt><dd>2 years; required data engineering and data analysis cores; a six-month Application Project or guided research</dd><dt>Tuition, non-EU</dt><dd>€4,600–6,800 a semester from winter 2027/28 (<a href="https://www.tum.de/en/studies/tuition-fees">TUM</a>)</dd><dt>Watch out for</dt><dd>Only an informatics bachelor TUM rates as equivalent to its own qualifies, and with an Indian degree you need a GRE (164 or more in quantitative reasoning) or a GATE score (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</dd></dl></div>
 <div class="pcard"><div class="phd"><span>2</span><b><a href="https://uni-potsdam.de/en/studium/what-to-study/master/computer-science">HPI Computer Science</a></b></div><dl><dt>Format</dt><dd>2 years; one of five tracks or an open track; a 12-credit Computer Science Lab project and no internship module (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/StuPO_MSc_Computer_Science_ENG.pdf">HPI study regulations</a>)</dd><dt>Tuition, non-EU</dt><dd>Tuition-free (<a href="https://uni-potsdam.de/en/studium/what-to-study/master/computer-science">University of Potsdam</a>)</dd><dt>Watch out for</dt><dd>HPI is phasing out its separate Data Engineering master's in favour of this degree (<a href="https://hpi.de/en/studies/before-your-studies/degree-programs/master/data-engineering.html">HPI</a>); confirm the 2028 tracks and modules. Applicants from outside Germany need the GRE (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf">HPI admission regulations</a>)</dd></dl></div>
@@ -1378,69 +1434,6 @@ main{padding:36px 0 40px}
 <div class="pcard"><div class="phd"><span>9</span><b><a href="https://www.aalto.fi/en/programmes/masters-programme-in-computer-communication-and-information-sciences/curriculum-2026-2028">Aalto CCIS</a></b></div><dl><dt>Format</dt><dd>2 years; one major of 40 or 60 ECTS plus electives, and a minor with the shorter major</dd><dt>Tuition, non-EU</dt><dd>€17,000 a year, published for an earlier intake (<a href="https://aalto.fi/study-options/masters-programme-in-computer-communication-and-information-sciences-computer-science">Aalto</a>)</dd><dt>Watch out for</dt><dd>Finland's job market is small</dd></dl></div>
 <div class="pcard"><div class="phd"><span>10</span><b><a href="https://deai.ulb.be/home/master-programme/">Erasmus Mundus Data Engineering and AI</a></b></div><dl><dt>Format</dt><dd>2 years: Brussels, then Barcelona, then a specialisation in Vienna, Padova or Lyon (<a href="https://www.thedailystar.net/campus/news/apply-deai-erasmus-mundus-masters-data-engineering-and-ai-4054316">The Daily Star</a>); thesis at a university, partner or company (<a href="https://www.tuwien.at/en/library/all-news/news/klassische-datenbanken-sind-auch-teil-des-stoffs">TU Wien</a>)</dd><dt>Tuition, non-EU</dt><dd>Erasmus Mundus scholarships; 25 were awarded for the first intake in 2026 (<a href="https://deai.ulb.be/first-deai-erasmus-mundus-scholarship-recipients-selected/">DEAI</a>)</dd><dt>Watch out for</dt><dd>Started in 2026, so it has no graduates yet</dd></dl></div>
 </div>
-
-<h3>What each application asks for</h3>
-<p>Grades carry the most weight almost everywhere, but the rest of the file differs by program. Four of your top five ask for or strongly recommend the GRE, the graduate admissions test run by ETS, and most want references from professors. Dates are for a 2027 start, the latest published; expect similar dates for 2028. The <a href="#timeline">Timeline</a> tab turns this into a plan for 2027.</p>
-<h4 class="subhd">Tests, references and interviews</h4>
-<table class="stack">
-<thead><tr><th>Program</th><th>Admissions test</th><th>References</th><th>Interview or written test</th></tr></thead>
-<tbody>
-<tr><td>TUM Data Engineering and Analytics</td><td>Required with an Indian degree: a GRE with at least 164 in quantitative reasoning and 4.0 in analytical writing, or a score in GATE computer science, India's national engineering graduate test (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td><td>Not listed</td><td>A 90-minute written test on mathematics, theory of computation and practical computer science, if TUM invites you (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td></tr>
-<tr><td>HPI Computer Science</td><td>GRE required for applicants from outside Germany; its quantitative score makes up 15% of the ranking and your grades 51% (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf">HPI admission regulations</a>)</td><td>Not listed</td><td>None for international applicants</td></tr>
-<tr><td>Polytechnique × HEC</td><td>One of GMAT, GRE or TAGE MAGE; GMAT and TAGE MAGE are business-school admission tests (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td><td>Two, at least one from a professor (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td><td>A 30-minute online interview with program directors and alumni, which may include technical questions (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td></tr>
-<tr><td>28DIGITAL</td><td>None</td><td>Set by your entry university; Politecnico di Milano, for one, asks for a professor's letter from applicants with a foreign bachelor's (<a href="https://www.mastereit.polimi.it/?p=463">Polimi</a>)</td><td>None listed</td></tr>
-<tr><td>Toronto MSc Applied Computing</td><td>GRE optional but strongly recommended without a Canadian degree; competitive scores average about 168 in quantitative and 158 in verbal reasoning (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td><td>Three, ideally at least two from professors (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td><td>Required before any offer; technical, non-technical or both, held December to April (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td></tr>
-<tr><td>VU Amsterdam Business Analytics</td><td>None: VU does not ask for the GRE or GMAT (<a href="https://vu.nl/en/education/master/business-analytics/admissions">VU Amsterdam</a>)</td><td>Check when you apply</td><td>None listed</td></tr>
-<tr><td>Mannheim Business Informatics</td><td>Not required, and earns no selection points (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td><td>Not asked</td><td>None; the ranking is your grade (up to 50 of 65 points), a semester abroad (5) and relevant work or internships (up to 10) (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td></tr>
-<tr><td>Twente Business Information Technology</td><td>None</td><td>Not listed</td><td>None listed</td></tr>
-<tr><td>Aalto CCIS</td><td>GRE or GMAT optional; send it if you have one (<a href="https://aalto.fi/fi/koulutustarjonta/masters-programme-in-computer-communication-and-information-sciences-human">Aalto</a>)</td><td>At least one, ideally from a professor, adds value (<a href="https://aalto.fi/sv/utbildningsutbud/masters-programme-in-computer-communication-and-information-sciences">Aalto</a>)</td><td>None listed</td></tr>
-<tr><td>Erasmus Mundus Data Engineering and AI</td><td>None</td><td>Scored, partly on the referees' comments and research standing (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td><td>None listed</td></tr>
-</tbody>
-</table>
-<h4 class="subhd">What you write, and when it is due</h4>
-<table class="stack">
-<thead><tr><th>Program</th><th>What you write</th><th>Deadline for a 2027 start</th></tr></thead>
-<tbody>
-<tr><td>TUM Data Engineering and Analytics</td><td>A statement of up to two pages on why you fit, and a paper of about 1,000 words, with references, on one of three set topics, written without help; TUM may check who wrote it (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td><td>1 February to 31 May; TUM advises applicants who need a visa to apply by 31 March (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td></tr>
-<tr><td>HPI Computer Science</td><td>Proof of credits in four subject areas, plus evidence of extra qualifications such as internships, prizes or publications (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf">HPI</a>)</td><td>1 April to 1 June, through the University of Potsdam (<a href="https://www.uni-potsdam.de/en/studium/application-enrollment/application-master.html">Potsdam</a>)</td></tr>
-<tr><td>Polytechnique × HEC</td><td>A one-page CV and the program's own essays (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td><td>Four rounds: 7 October, 26 November, 17 February and 28 April; €150 fee (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td></tr>
-<tr><td>28DIGITAL</td><td>A motivation letter of up to two pages built around an innovation or business idea (<a href="https://www.mastereit.polimi.it/international-applications/">Polimi</a>)</td><td>29 October to 31 January for applicants who need a visa (<a href="https://www.aalto.fi/en/study-options/data-science-ict-innovation">Aalto</a>)</td></tr>
-<tr><td>Toronto MSc Applied Computing</td><td>Essays on your research interests, reasons for applying and career plans, in place of a statement of purpose; a CV of one or two pages (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td><td>Opens in October; the 2027 round closed on 1 December 2026 (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td></tr>
-<tr><td>VU Amsterdam Business Analytics</td><td>A motivation letter; with fewer than 45 ECTS of mathematics, explain there why you still qualify (<a href="https://old.vu.nl/en/education/master/business-analytics/admissions">VU Amsterdam</a>)</td><td>1 April for non-EU applicants; 1 December if you want a VU scholarship (<a href="https://vu.nl/en/education/more-about/apply-masters-programme">VU Amsterdam</a>)</td></tr>
-<tr><td>Mannheim Business Informatics</td><td>Proof of the course credits listed below; proof of English by 15 August (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td><td>15 May (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td></tr>
-<tr><td>Twente Business Information Technology</td><td>A motivation letter of up to two pages (<a href="https://www.studyinnl.org/dutch-education/studies/business-information-technology-890">Study in NL</a>)</td><td>1 May for non-EU applicants (<a href="https://www.utwente.nl/en/education/master/programmes/business-information-technology/masters-structure/factsheet/">Twente</a>)</td></tr>
-<tr><td>Aalto CCIS</td><td>A motivation letter, without which the application is rejected, and a CV (<a href="https://aalto.fi/sv/utbildningsutbud/masters-programme-in-computer-communication-and-information-sciences">Aalto</a>)</td><td>7 December 2026 to 5 January 2027 (<a href="https://www.aalto.fi/en/study-at-aalto/applying-to-masters-programmes">Aalto</a>), for at most two Aalto programs (<a href="https://www.aalto.fi/en/admission-services/masters-admissions-frequently-asked-questions">Aalto FAQ</a>)</td></tr>
-<tr><td>Erasmus Mundus Data Engineering and AI</td><td>A cover letter and CV, both scored (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td><td>The scholarship round closed on 13 January in 2026; self-funded applicants from outside the EU had until 30 April (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td></tr>
-</tbody>
-</table>
-<h4 class="subhd">Courses each program checks</h4>
-<p>Compare your transcript with these lists in January 2027: two semesters of electives remain to close a gap. Universities convert Indian credits themselves, so ask MIT for a course-by-course syllabus; TUM calls the syllabus very important to its check (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>).</p>
-<table class="stack">
-<thead><tr><th>Program</th><th>What it checks</th><th>Gap to look for</th></tr></thead>
-<tbody>
-<tr><td>TUM Data Engineering and Analytics</td><td>Only an informatics bachelor equivalent to TUM's own qualifies, and its written test covers foundations such as automata theory, complexity theory, algorithms and data structures, and verification (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td><td>Theory of computation and verification</td></tr>
-<tr><td>HPI Computer Science</td><td>At least 14 credits in algorithms and theory, 15 in software development, 15 in mathematics, and 10 in technical computer science such as operating systems, computer architecture and distributed systems (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf">HPI</a>)</td><td>Technical computer science</td></tr>
-<tr><td>Mannheim Business Informatics</td><td>At least 30 ECTS of informatics, 8 of them in programming; 30 of business administration or business informatics; and 18 of mathematics or statistics (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td><td>Business credits, which engineering degrees rarely carry</td></tr>
-<tr><td>VU Amsterdam Business Analytics</td><td>45 ECTS of mathematics, including probability and statistics, and 6 ECTS of programming (<a href="https://old.vu.nl/en/education/master/business-analytics/admissions">VU Amsterdam</a>)</td><td>Count your maths credits</td></tr>
-<tr><td>Toronto MSc Applied Computing</td><td>A B+ or better in the final year; for the computer science track, about three senior courses, ideally algorithms, operating systems and databases (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td><td>Operating systems or databases, if you haven't taken them</td></tr>
-</tbody>
-</table>
-<h4 class="subhd">Scholarships and fee waivers</h4>
-<p>Most awards are tied to the application itself, so their deadlines often come before a program's final deadline.</p>
-<table class="stack">
-<thead><tr><th>Program</th><th>What is offered</th><th>How and when</th></tr></thead>
-<tbody>
-<tr><td>TUM</td><td>Tuition waivers for outstanding results or financial need, credited against the fee (<a href="https://www.tum.de/en/studies/tuition-fees">TUM</a>)</td><td>Forms appear on TUM's waiver page each cycle (<a href="https://tum.de/en/studies/fees/tuition/scholarships-and-waivers">TUM</a>)</td></tr>
-<tr><td>HPI</td><td>No tuition. Up to four scholarships for international computer science students (<a href="https://www.vu.lt/site_files/20240417_HPI_Scholarships_Flyer_ComSc.pdf">HPI</a>), paying €1,100 a month for up to 24 months (<a href="https://hpi.de/en/open-campus/application/2024/application-for-scholarships-in-2">HPI</a>)</td><td>A separate call; for a winter start it closed on 11 May in 2025 (<a href="https://natur.cuni.cz/en/faculty/foreign-affairs/news/news/6890-scholarships-for-hpi-s-english-language-master-s-program-in-computer-science">Charles University</a>)</td></tr>
-<tr><td>Polytechnique × HEC</td><td>HEC merit and need-based scholarships (<a href="https://www.hec.edu/en/master-s-programs/specialized-masters/master-science-data-science-ai-business-x-hec/fees-and-financing">HEC</a>). HEC Foundation awards weigh your grades, interview and test score, and France's Eiffel scholarship goes to students a school nominates (<a href="https://www.hec.edu/fr/node/16205">HEC</a>)</td><td>Decided with your application</td></tr>
-<tr><td>28DIGITAL</td><td>Merit-based full and half fee waivers (<a href="https://opportunityinside.com/scholarships/28digital-master-school-scholarship-eu-2027.html">OpportunityInside</a>)</td><td>Assessed with your application</td></tr>
-<tr><td>VU Amsterdam</td><td>VU Fellowship Programme: a tuition waiver for non-EU students (<a href="https://vu.nl/scholarships">VU Amsterdam</a>)</td><td>Apply to the program by 1 December, then send the scholarship form by 1 February, once conditionally admitted (<a href="https://vu.nl/scholarships">VU Amsterdam</a>)</td></tr>
-<tr><td>Twente</td><td>University of Twente Scholarship: €3,000 to €22,000 a year, for students in about the top 5 to 10% of their class (<a href="https://www.scholars4dev.com/2026/10/21/masters-scholarships-for-non-eu-students-at-university-of-twente/">Scholars4dev</a>)</td><td>After admission; by 1 April for a September 2027 start (<a href="https://www.scholars4dev.com/2026/10/21/masters-scholarships-for-non-eu-students-at-university-of-twente/">Scholars4dev</a>)</td></tr>
-<tr><td>Aalto</td><td>Excellence Scholarship: a full tuition waiver (<a href="https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025">Aalto</a>)</td><td>Requested in the same application, during the December to January window (<a href="https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees">Aalto</a>)</td></tr>
-<tr><td>Erasmus Mundus Data Engineering and AI</td><td>Tuition, insurance and €1,400 a month for up to 24 months (<a href="https://www.scholarshipbob.com/scholarship/erasmus-mundus-master-deai-scholarship-in-data-engineering-and-artificial-intelligence-2027-2029">ScholarshipBob</a>)</td><td>The January scholarship round (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td></tr>
-<tr><td>Any German program</td><td>DAAD's master's scholarship for all subjects, which needs a finished degree by the time funding starts; its page does not list eligible countries (<a href="https://daad.de/go/en/stipa50026200">DAAD</a>)</td><td>Applications open in June; check in June 2027 whether India is eligible for the 2028 round (<a href="https://daad.de/go/en/stipa50026200">DAAD</a>)</td></tr>
-</tbody>
-</table>
 
 <h3>Also considered</h3>
 <p>These programs fell below the cut; keep them in mind if your direction or the rules change.</p>
@@ -1457,8 +1450,82 @@ main{padding:36px 0 40px}
 <li>NUS and NTU, Singapore: close to home, but no job-search visa</li>
 <li>Australian master's degrees: costly, and staying depends on an employer sponsor</li>
 </ul>
-<h3>Evidence behind the ratings</h3>
-<p class="small">Open a program to see the courses behind its ratings.</p>
+<p class="next">Next: <a href="#applying">What applications ask for</a></p>
+</div>
+</section>
+
+<section class="pane" data-pane="applying" data-group="programs">
+<div class="wrap">
+<h2>What each application asks for</h2>
+<p class="lead">Grades carry the most weight almost everywhere, but the rest of the file differs by program. Four of your top five ask for or strongly recommend the GRE, the graduate admissions test run by ETS, and most want references from professors. Dates are for a 2027 start, the latest published; expect similar dates for 2028. <a href="#plan-2027">Your 2027 plan</a>, on the Timeline tab, turns this into a plan, and the <a href="#calendar">calendar</a> puts the dates to act on in order.</p>
+<h3>Tests, references and interviews</h3>
+<table class="stack">
+<thead><tr><th>Program</th><th>Admissions test</th><th>References</th><th>Interview or written test</th></tr></thead>
+<tbody>
+<tr><td>TUM Data Engineering and Analytics</td><td>Required with an Indian degree: a GRE with at least 164 in quantitative reasoning and 4.0 in analytical writing, or a score in GATE computer science, India's national engineering graduate test (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td><td>Not listed</td><td>A 90-minute written test on mathematics, theory of computation and practical computer science, if TUM invites you (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td></tr>
+<tr><td>HPI Computer Science</td><td>GRE required for applicants from outside Germany; its quantitative score makes up 15% of the ranking and your grades 51% (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf">HPI admission regulations</a>)</td><td>Not listed</td><td>None for international applicants</td></tr>
+<tr><td>Polytechnique × HEC</td><td>One of GMAT, GRE or TAGE MAGE; GMAT and TAGE MAGE are business-school admission tests (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td><td>Two, at least one from a professor (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td><td>A 30-minute online interview with program directors and alumni, which may include technical questions (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td></tr>
+<tr><td>28DIGITAL</td><td>None</td><td>Set by your entry university; Politecnico di Milano, for one, asks for a professor's letter from applicants with a foreign bachelor's (<a href="https://www.mastereit.polimi.it/?p=463">Polimi</a>)</td><td>None listed</td></tr>
+<tr><td>Toronto MSc Applied Computing</td><td>GRE optional but strongly recommended without a Canadian degree; competitive scores average about 168 in quantitative and 158 in verbal reasoning (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td><td>Three, ideally at least two from professors (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td><td>Required before any offer; technical, non-technical or both, held December to April (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td></tr>
+<tr><td>VU Amsterdam Business Analytics</td><td>None: VU does not ask for the GRE or GMAT (<a href="https://vu.nl/en/education/master/business-analytics/admissions">VU Amsterdam</a>)</td><td>Check when you apply</td><td>None listed</td></tr>
+<tr><td>Mannheim Business Informatics</td><td>Not required, and earns no selection points (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td><td>Not asked</td><td>None; the ranking is your grade (up to 50 of 65 points), a semester abroad (5) and relevant work or internships (up to 10) (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td></tr>
+<tr><td>Twente Business Information Technology</td><td>None</td><td>Not listed</td><td>None listed</td></tr>
+<tr><td>Aalto CCIS</td><td>GRE or GMAT optional; send it if you have one (<a href="https://aalto.fi/fi/koulutustarjonta/masters-programme-in-computer-communication-and-information-sciences-human">Aalto</a>)</td><td>At least one, ideally from a professor, adds value (<a href="https://aalto.fi/sv/utbildningsutbud/masters-programme-in-computer-communication-and-information-sciences">Aalto</a>)</td><td>None listed</td></tr>
+<tr><td>Erasmus Mundus Data Engineering and AI</td><td>None</td><td>Scored, partly on the referees' comments and research standing (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td><td>None listed</td></tr>
+</tbody>
+</table>
+<h3>What you write, and when it is due</h3>
+<table class="stack">
+<thead><tr><th>Program</th><th>What you write</th><th>Deadline for a 2027 start</th></tr></thead>
+<tbody>
+<tr><td>TUM Data Engineering and Analytics</td><td>A statement of up to two pages on why you fit, and a paper of about 1,000 words, with references, on one of three set topics, written without help; TUM may check who wrote it (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td><td>1 February to 31 May; TUM advises applicants who need a visa to apply by 31 March (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td></tr>
+<tr><td>HPI Computer Science</td><td>Proof of credits in four subject areas, plus evidence of extra qualifications such as internships, prizes or publications (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf">HPI</a>)</td><td>1 April to 1 June, through the University of Potsdam (<a href="https://www.uni-potsdam.de/en/studium/application-enrollment/application-master.html">Potsdam</a>)</td></tr>
+<tr><td>Polytechnique × HEC</td><td>A one-page CV and the program's own essays (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td><td>Four rounds: 7 October, 26 November, 17 February and 28 April; €150 fee (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td></tr>
+<tr><td>28DIGITAL</td><td>A motivation letter of up to two pages built around an innovation or business idea (<a href="https://www.mastereit.polimi.it/international-applications/">Polimi</a>)</td><td>29 October to 31 January for applicants who need a visa (<a href="https://www.aalto.fi/en/study-options/data-science-ict-innovation">Aalto</a>)</td></tr>
+<tr><td>Toronto MSc Applied Computing</td><td>Essays on your research interests, reasons for applying and career plans, in place of a statement of purpose; a CV of one or two pages (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td><td>Opens in October; the 2027 round closed on 1 December 2026 (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td></tr>
+<tr><td>VU Amsterdam Business Analytics</td><td>A motivation letter; with fewer than 45 ECTS of mathematics, explain there why you still qualify (<a href="https://old.vu.nl/en/education/master/business-analytics/admissions">VU Amsterdam</a>)</td><td>1 April for non-EU applicants; 1 December if you want a VU scholarship (<a href="https://vu.nl/en/education/more-about/apply-masters-programme">VU Amsterdam</a>)</td></tr>
+<tr><td>Mannheim Business Informatics</td><td>Proof of the course credits listed below; proof of English by 15 August (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td><td>15 May (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td></tr>
+<tr><td>Twente Business Information Technology</td><td>A motivation letter of up to two pages (<a href="https://www.studyinnl.org/dutch-education/studies/business-information-technology-890">Study in NL</a>)</td><td>1 May for non-EU applicants (<a href="https://www.utwente.nl/en/education/master/programmes/business-information-technology/masters-structure/factsheet/">Twente</a>)</td></tr>
+<tr><td>Aalto CCIS</td><td>A motivation letter, without which the application is rejected, and a CV (<a href="https://aalto.fi/sv/utbildningsutbud/masters-programme-in-computer-communication-and-information-sciences">Aalto</a>)</td><td>7 December 2026 to 5 January 2027 (<a href="https://www.aalto.fi/en/study-at-aalto/applying-to-masters-programmes">Aalto</a>), for at most two Aalto programs (<a href="https://www.aalto.fi/en/admission-services/masters-admissions-frequently-asked-questions">Aalto FAQ</a>)</td></tr>
+<tr><td>Erasmus Mundus Data Engineering and AI</td><td>A cover letter and CV, both scored (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td><td>The scholarship round closed on 13 January in 2026; self-funded applicants from outside the EU had until 30 April (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td></tr>
+</tbody>
+</table>
+<h3>Courses each program checks</h3>
+<p>Compare your transcript with these lists in January 2027: two semesters of electives remain to close a gap. Universities convert Indian credits themselves, so ask MIT for a course-by-course syllabus; TUM calls the syllabus very important to its check (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>).</p>
+<table class="stack">
+<thead><tr><th>Program</th><th>What it checks</th><th>Gap to look for</th></tr></thead>
+<tbody>
+<tr><td>TUM Data Engineering and Analytics</td><td>Only an informatics bachelor equivalent to TUM's own qualifies, and its written test covers foundations such as automata theory, complexity theory, algorithms and data structures, and verification (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td><td>Theory of computation and verification</td></tr>
+<tr><td>HPI Computer Science</td><td>At least 14 credits in algorithms and theory, 15 in software development, 15 in mathematics, and 10 in technical computer science such as operating systems, computer architecture and distributed systems (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf">HPI</a>)</td><td>Technical computer science</td></tr>
+<tr><td>Mannheim Business Informatics</td><td>At least 30 ECTS of informatics, 8 of them in programming; 30 of business administration or business informatics; and 18 of mathematics or statistics (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td><td>Business credits, which engineering degrees rarely carry</td></tr>
+<tr><td>VU Amsterdam Business Analytics</td><td>45 ECTS of mathematics, including probability and statistics, and 6 ECTS of programming (<a href="https://old.vu.nl/en/education/master/business-analytics/admissions">VU Amsterdam</a>)</td><td>Count your maths credits</td></tr>
+<tr><td>Toronto MSc Applied Computing</td><td>A B+ or better in the final year; for the computer science track, about three senior courses, ideally algorithms, operating systems and databases (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td><td>Operating systems or databases, if you haven't taken them</td></tr>
+</tbody>
+</table>
+<h3>Scholarships and fee waivers</h3>
+<p>Most awards are tied to the application itself, so their deadlines often come before a program's final deadline.</p>
+<table class="stack">
+<thead><tr><th>Program</th><th>What is offered</th><th>How and when</th></tr></thead>
+<tbody>
+<tr><td>TUM</td><td>Tuition waivers for outstanding results or financial need, credited against the fee (<a href="https://www.tum.de/en/studies/tuition-fees">TUM</a>)</td><td>Forms appear on TUM's waiver page each cycle (<a href="https://tum.de/en/studies/fees/tuition/scholarships-and-waivers">TUM</a>)</td></tr>
+<tr><td>HPI</td><td>No tuition. Up to four scholarships for international computer science students (<a href="https://www.vu.lt/site_files/20240417_HPI_Scholarships_Flyer_ComSc.pdf">HPI</a>), paying €1,100 a month for up to 24 months (<a href="https://hpi.de/en/open-campus/application/2024/application-for-scholarships-in-2">HPI</a>)</td><td>A separate call; for a winter start it closed on 11 May in 2025 (<a href="https://natur.cuni.cz/en/faculty/foreign-affairs/news/news/6890-scholarships-for-hpi-s-english-language-master-s-program-in-computer-science">Charles University</a>)</td></tr>
+<tr><td>Polytechnique × HEC</td><td>HEC merit and need-based scholarships (<a href="https://www.hec.edu/en/master-s-programs/specialized-masters/master-science-data-science-ai-business-x-hec/fees-and-financing">HEC</a>). HEC Foundation awards weigh your grades, interview and test score, and France's Eiffel scholarship goes to students a school nominates (<a href="https://www.hec.edu/fr/node/16205">HEC</a>)</td><td>Decided with your application</td></tr>
+<tr><td>28DIGITAL</td><td>Merit-based full and half fee waivers (<a href="https://opportunityinside.com/scholarships/28digital-master-school-scholarship-eu-2027.html">OpportunityInside</a>)</td><td>Assessed with your application</td></tr>
+<tr><td>VU Amsterdam</td><td>VU Fellowship Programme: a tuition waiver for non-EU students (<a href="https://vu.nl/scholarships">VU Amsterdam</a>)</td><td>Apply to the program by 1 December, then send the scholarship form by 1 February, once conditionally admitted (<a href="https://vu.nl/scholarships">VU Amsterdam</a>)</td></tr>
+<tr><td>Twente</td><td>University of Twente Scholarship: €3,000 to €22,000 a year, for students in about the top 5 to 10% of their class (<a href="https://www.scholars4dev.com/2026/10/21/masters-scholarships-for-non-eu-students-at-university-of-twente/">Scholars4dev</a>)</td><td>After admission; by 1 April for a September 2027 start (<a href="https://www.scholars4dev.com/2026/10/21/masters-scholarships-for-non-eu-students-at-university-of-twente/">Scholars4dev</a>)</td></tr>
+<tr><td>Aalto</td><td>Excellence Scholarship: a full tuition waiver (<a href="https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025">Aalto</a>)</td><td>Requested in the same application, during the December to January window (<a href="https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees">Aalto</a>)</td></tr>
+<tr><td>Erasmus Mundus Data Engineering and AI</td><td>Tuition, insurance and €1,400 a month for up to 24 months (<a href="https://www.scholarshipbob.com/scholarship/erasmus-mundus-master-deai-scholarship-in-data-engineering-and-artificial-intelligence-2027-2029">ScholarshipBob</a>)</td><td>The January scholarship round (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td></tr>
+<tr><td>Any German program</td><td>DAAD's master's scholarship for all subjects, which needs a finished degree by the time funding starts; its page does not list eligible countries (<a href="https://daad.de/go/en/stipa50026200">DAAD</a>)</td><td>Applications open in June; check in June 2027 whether India is eligible for the 2028 round (<a href="https://daad.de/go/en/stipa50026200">DAAD</a>)</td></tr>
+</tbody>
+</table>
+<p class="next">Next: <a href="#evidence">Evidence behind the ratings</a></p>
+</div>
+</section>
+
+<section class="pane" data-pane="evidence" data-group="programs">
+<div class="wrap">
+<h2>Evidence behind the ratings</h2>
+<p class="lead">The courses behind each program's ratings in the grid on <a href="#programs">Compare programs</a>. Open a program to see them.</p>
 <div class="ev">
 <details><summary>TUM, Data Engineering and Analytics</summary><p>Everyone takes Foundations in Data Engineering and Foundations in Data Analysis, at least 15 ECTS across data engineering, data analytics and data analysis, and 25 ECTS of advanced data engineering and analytics topics. Business Analytics and Machine Learning is the only business module, and a six-month Application Project or guided research takes the place of an internship (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>). IT Security 2 counts toward the data engineering area, and TUM's informatics electives include Cloud-Based Data Processing, Cloud Information Systems and Visual Data Analytics (<a href="https://vuenc.github.io/TUM-Master-Informatics-Offered-Lectures/dea-all.html">student-maintained course list</a>).</p></details>
 <details><summary>HPI, Computer Science</summary><p>You choose one of five tracks (Data and AI, Algorithms and Foundations, Digital Health, Security Engineering, Systems) or an open track (<a href="https://uni-potsdam.de/en/studium/what-to-study/master/computer-science">University of Potsdam</a>). The Data and AI track requires Data Analytics and Data Systems, three of Advanced Data Systems, AI Applications, Data Integration, Machine Learning and Probabilistic Machine Learning, and five more modules from any track (<a href="https://hpi.de/en/research/clusters/data-and-ai/teaching/">HPI</a>). Everyone takes a Computer Science Lab, Research Methods and Ethics, Critical Reading, and one professional-skills module from Design Thinking, Entrepreneurship and Innovation, Law and Compliance, Management and Leadership, or Technology Communication and Transfer (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/StuPO_MSc_Computer_Science_ENG.pdf">HPI study regulations</a>). HPI has an HCI research group, but HCI modules in this degree are not confirmed.</p></details>
@@ -1547,7 +1614,7 @@ main{padding:36px 0 40px}
 .tl .ax b:first-child{transform:none}.tl .ax b:last-child{transform:translateX(-100%)}
 @media(max-width:600px){.tl .row{grid-template-columns:minmax(0,1fr)}.tl .ax .q{display:none}}
 </style>
-<section class="pane" data-pane="timeline">
+<section class="pane" data-pane="timeline" data-group="timeline">
 <div class="wrap">
 <h2>Timeline to autumn 2028</h2>
 <p class="lead">Your summer 2027 internship and two small trial projects test your interests before applications open in October 2027. The offers you hold in July 2028 decide which path you take.</p>
@@ -1571,7 +1638,7 @@ main{padding:36px 0 40px}
 <div class="row"><span>Proof of funds, visa, housing</span><div class="trk"><i style="left:80.9%;width:18.9%"></i></div></div>
 <div class="row"><span>Master's starts (Sep or Oct 2028)</span><div class="trk"><i class="m" style="left:98.8%"></i></div></div>
 </div>
-<p class="small">Start German lessons in January 2027 and reach B1 by autumn 2028. If you choose a German program, reach B2 before you graduate: nearly half of German companies say missing German stops them filling IT jobs (<a href="https://www.bitkom.org/Presse/Presseinformation/IT-Fachkraeftemangel-hat-sich-in-den-letzten-drei-Jahren-halbiert">Bitkom</a>). Language levels run from A1 (beginner) to C2 (near-native). The red marker is the July 2028 choice between the three paths below. TUM held its written test on 20 August in 2026, so if it invites you, its answer can come after that choice.</p>
+<p class="small">Start German lessons in January 2027 and reach B1 by autumn 2028. If you choose a German program, reach B2 before you graduate: nearly half of German companies say missing German stops them filling IT jobs (<a href="https://www.bitkom.org/Presse/Presseinformation/IT-Fachkraeftemangel-hat-sich-in-den-letzten-drei-Jahren-halbiert">Bitkom</a>). Language levels run from A1 (beginner) to C2 (near-native). The red marker is the July 2028 choice between the three paths below. TUM held its written test on 20 August in 2026, so if it invites you, its answer can come after that choice. The <a href="#calendar">calendar</a> lists the dates behind this chart.</p>
 
 <h3>Three paths from July 2028</h3>
 <div class="dec">
@@ -1587,43 +1654,48 @@ main{padding:36px 0 40px}
 <li>Compare your best admission offer with your best job offer.</li>
 <li>An offer from one of the top four programs beats an ordinary job.</li>
 <li>An ML or data engineering job at a company with engineering offices in Europe beats an offer from a lower-ranked program. Take the job, and choose between paths 2 and 3 in 2030.</li>
-<li>Apply to TUM by 31 March to hear sooner; an invitation to its written test can push its answer into late August or September.</li>
+<li>Apply to TUM early in its window to hear sooner (dates in the <a href="#calendar">calendar</a>); an invitation to its written test can push its answer into late August or September.</li>
 </ul>
+<p class="next">Next: <a href="#plan-2027">Your 2027 plan</a></p>
+</div>
+</section>
 
+<section class="pane" data-pane="plan-2027" data-group="timeline">
+<div class="wrap">
+<h2>Your 2027 plan</h2>
+<p class="lead">Beyond your grades, admissions committees look at a test score, your references, what you write and the courses you took. Each takes months to build, and most of that work falls in 2027, alongside two trial projects that test your interests before applications open in October. Each program's requirements are under <a href="#applying">What applications ask for</a>.</p>
 <h3>Trial projects, before October 2027</h3>
-<p>One short course plus one hands-on project in each field you are unsure about. Options near Manipal follow below.</p>
+<p>One short course plus one hands-on project in each field you are unsure about. Options near Manipal are under <a href="#near-manipal">Help near Manipal</a>.</p>
 <ul>
 <li><strong>Security:</strong> take a cloud security fundamentals course, then do the trial in the <a href="#security">Security</a> tab. Enjoying the attacker's mindset is the signal.</li>
 <li><strong>HCI:</strong> take an interaction design or UX research course, then do the trial in the <a href="#hci">HCI</a> tab. Enjoying the user's point of view is the signal.</li>
 <li>Keep a short note on each: what energised you and what drained you. That note picks your track inside the shortlisted programs.</li>
 </ul>
 
-<h3>Building your applications in 2027</h3>
-<p>Beyond your grades, admissions committees look at a test score, your references, what you write and the courses you took. Each takes months to build, and most of that work falls in 2027. Each program's requirements are on the <a href="#programs">Programs</a> tab.</p>
-<h4 class="subhd">The GRE: one test for most of your list</h4>
+<h3>The GRE: one test for most of your list</h3>
 <ul>
 <li><strong>Who asks for it:</strong> TUM requires it with an Indian degree, with at least 164 in quantitative reasoning and 4.0 in analytical writing (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>). HPI requires it from applicants outside Germany (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf">HPI</a>). Polytechnique × HEC asks for it or a business-school test (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>), and Toronto strongly recommends it (<a href="https://mscac.utoronto.ca/faq">MScAC</a>). VU, Mannheim, Twente, 28DIGITAL and the Erasmus Mundus program do not ask for it.</li>
 <li><strong>The test:</strong> quantitative reasoning, verbal reasoning and analytical writing, at a test centre or at home (<a href="https://collegedunia.com/exams/gre">Collegedunia</a>). It costs US$249 (<a href="https://www.ets.org/gre/test-takers/general-test/register/fees">ETS</a>); the rupee price on ETS India was reported at about ₹23,500 to ₹25,500 in late 2026 (<a href="https://www.jamboreeindia.com/blog/gre-exam-fees-in-india">Jamboree</a>; <a href="https://www.shiksha.com/studyabroad/gre-exam-fees-in-india-articlepage-2885">Shiksha</a>). Scores last five years (<a href="https://mscac.utoronto.ca/faq">MScAC</a>).</li>
 <li><strong>GATE instead:</strong> only TUM accepts it, and it runs once a year in February; GATE 2027 falls between 6 and 21 February, with results on 19 March (<a href="https://collegedunia.com/exams/gate/exam-dates">Collegedunia</a>). HPI wants the GRE itself, so the GRE covers more of your list.</li>
 <li><strong>When:</strong> take a timed practice test in January 2027 to see how far you are from 164 in quantitative reasoning. Sit the real test in September 2027, after your internship; that leaves October and November for a retake before most deadlines.</li>
 </ul>
-<h4 class="subhd">References: two or three professors who know your work</h4>
+<h3>References: two or three professors who know your work</h3>
 <p>Toronto asks for three referees, ideally two professors; Polytechnique × HEC asks for two, one of them academic; Aalto values at least one; the Erasmus Mundus program scores letters partly on the referee's research standing. A professor who has supervised your work can write a stronger letter than one who only graded you.</p>
 <ul>
 <li>In January 2027, pick two professors whose courses you did well in and whose research is near your interests.</li>
-<li>Do a project with one of them in the spring or summer. The faculty project suggested below as an internship fallback is worth doing anyway.</li>
+<li>Do a project with one of them in the spring or summer. The faculty project suggested under <a href="#near-manipal">Help near Manipal</a> as an internship fallback is worth doing anyway.</li>
 <li>Ask for each letter at least four weeks before the deadline, as HEC advises (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>), and send your CV, transcript and a one-page note on what you did together.</li>
 </ul>
-<h4 class="subhd">Statements and essays</h4>
+<h3>Statements and essays</h3>
 <p>Every program asks you to write something, and the pieces differ: TUM wants a two-page statement and a 1,000-word paper on a set topic, written without help; Toronto and HEC set their own essay questions; 28DIGITAL wants a business idea in its motivation letter. Draft one core statement in August and September 2027 from your internship, your trial-project notes and your faculty project, then adapt it for each program.</p>
-<h4 class="subhd">A semester abroad: decide by early February 2027</h4>
+<h3>A semester abroad: decide by early February 2027</h3>
 <ul>
 <li><strong>What MIT allows:</strong> a semester at a foreign university in your fifth, sixth or seventh semester, applied for six months ahead, while you keep paying MIT's fees (<a href="https://smude.edu.in/mit/why/study-abroad-program.html">MIT</a>). Any host tuition is yours to pay, and your department must map the courses to a full MIT semester (<a href="https://www.manipal.edu/mit/why/internationalisation-at-mit/student-mobility/study-abroad-program.html">MIT</a>). MIT's exchange partners include Chemnitz University of Technology and Hochschule Bremen in Germany (<a href="https://manipal.edu/mu/academics/institution-list/mit/why/student-exchange-program.html">MIT</a>).</li>
 <li><strong>What it gives you:</strong> a European professor's reference, a first test of living in Europe, and credit with some programs: Mannheim awards 5 of its 65 selection points for a semester abroad (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>).</li>
 <li><strong>What it costs:</strong> only your seventh semester remains, August to December 2027, when campus placements run, and paths 2 and 3 depend on those. Add living costs abroad.</li>
 <li><strong>A gentler version:</strong> your eighth semester is a project of at least 16 weeks (<a href="https://careernext.manipal.edu/content/dam/manipal/mu/mit/documents/MIT-Academic%20regulations-2022%20curriculum.pdf">MIT regulations</a>). Ask MIT's international office whether it can be done at a European university or research institute.</li>
 </ul>
-<h4 class="subhd">If 2027 gets too full</h4>
+<h3>If 2027 gets too full</h3>
 <p>The year now holds German, internship applications, two trial projects, a campus team, a faculty project, the GRE, IELTS, course choices, placements and applications. When something has to give, protect these in order:</p>
 <ol style="padding-left:24px;max-width:74ch">
 <li><strong>Grades in semesters 6 and 7.</strong> They make up half the ranking at HPI and up to 50 of 65 points at Mannheim (<a href="https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf">HPI</a>; <a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>), and Toronto looks at your final year (<a href="https://mscac.utoronto.ca/faq">MScAC</a>).</li>
@@ -1635,51 +1707,15 @@ main{padding:36px 0 40px}
 <li><strong>The trial projects:</strong> fold them into the faculty project or an open-source project where you can.</li>
 <li><strong>The campus team:</strong> keep it only if it doubles as a trial.</li>
 </ol>
-<h4 class="subhd">Application calendar for autumn 2028</h4>
-<p>These are last cycle's dates, for a 2027 start; most programs repeat similar dates each year. Confirm each one in autumn 2027.</p>
-<table class="stack">
-<thead><tr><th>When</th><th>Program</th><th>Note</th></tr></thead>
-<tbody>
-<tr><td>Early October 2027</td><td>Polytechnique × HEC, first of four rounds</td><td>Last cycle's rounds closed on 7 October, 26 November, 17 February and 28 April (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td></tr>
-<tr><td>Late October 2027 to 31 January 2028</td><td>28DIGITAL, first period, for applicants who need a visa</td><td>Last cycle: 29 October to 31 January (<a href="https://www.aalto.fi/en/study-options/data-science-ict-innovation">Aalto</a>)</td></tr>
-<tr><td>October to 1 December 2027</td><td>Toronto MSc Applied Computing</td><td>Fall 2028 applications open in October (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td></tr>
-<tr><td>By 1 December 2027</td><td>VU Amsterdam, if you want its scholarship</td><td>Scholarship form by 1 February (<a href="https://vu.nl/scholarships">VU Amsterdam</a>)</td></tr>
-<tr><td>December 2027 to early January 2028</td><td>Aalto CCIS</td><td>Last cycle: 7 December to 5 January, with the scholarship on the same form (<a href="https://www.aalto.fi/en/study-at-aalto/applying-to-masters-programmes">Aalto</a>)</td></tr>
-<tr><td>Mid-January 2028</td><td>Erasmus Mundus Data Engineering and AI, scholarship round</td><td>Last cycle closed on 13 January 2026 (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td></tr>
-<tr><td>1 February to 31 March 2028</td><td>TUM Data Engineering and Analytics</td><td>TUM's advised window for applicants who need a visa; the final deadline is 31 May (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td></tr>
-<tr><td>1 April 2028</td><td>VU Amsterdam Business Analytics</td><td>Deadline for non-EU applicants (<a href="https://vu.nl/en/education/more-about/apply-masters-programme">VU Amsterdam</a>)</td></tr>
-<tr><td>1 April to 1 June 2028</td><td>HPI Computer Science</td><td>Through the University of Potsdam (<a href="https://www.uni-potsdam.de/en/studium/application-enrollment/application-master.html">Potsdam</a>)</td></tr>
-<tr><td>By 1 May 2028</td><td>Twente Business Information Technology</td><td>Deadline for non-EU applicants (<a href="https://www.utwente.nl/en/education/master/programmes/business-information-technology/masters-structure/factsheet/">Twente</a>); its scholarship closes around 1 April (<a href="https://www.scholars4dev.com/2026/10/21/masters-scholarships-for-non-eu-students-at-university-of-twente/">Scholars4dev</a>)</td></tr>
-<tr><td>By 15 May 2028</td><td>Mannheim Business Informatics</td><td>Proof of English by 15 August (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td></tr>
-<tr><td>6 to 12 weeks after you apply</td><td>TUM's first answer</td><td>Admission, rejection or an invitation to the written test (<a href="https://www.tum.de/fileadmin/user_upload_87/ge28fot/Pavla_22_03_How_Do_I_Apply_Master_abWS24.pdf">TUM</a>)</td></tr>
-<tr><td>July to September 2028</td><td>TUM written test, if invited</td><td>The 2026 test was on 20 August (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td></tr>
-</tbody>
-</table>
+<p class="next">Next: <a href="#near-manipal">Help near Manipal</a></p>
+</div>
+</section>
 
-<h3>Help near Manipal, by prep step</h3>
-<p>You can do most of this prep from Manipal. The summer internship is the hard part: campus internship drives end in December, and large programs such as Google's closed in June 2026 (<a href="https://google.com/about/careers/applications/jobs/results/120997883141857990-software-engineering-intern">Google</a>). Dates marked "last cycle" are the latest published and will move for 2027, so check each page before you plan around it.</p>
-<h4 class="subhd">Dates to act on</h4>
-<table class="stack">
-<thead><tr><th>When</th><th>Do this</th><th>Prep step</th></tr></thead>
-<tbody>
-<tr><td>Before December ends</td><td>Ask the placement office which summer internship drives are still to come</td><td>Summer internship</td></tr>
-<tr><td>Now to about 10 January (last cycle)</td><td>Apply to ACM India's Ascent research internship if a 2027 round opens</td><td>Summer internship</td></tr>
-<tr><td>January 2027</td><td>Start German A1: Goethe-Institut's online 20-week course or MAHE's certificate course</td><td>German</td></tr>
-<tr><td>January 2027</td><td>Take a timed GRE practice test; compare your courses with TUM's and HPI's lists; pick two professors for references</td><td>Applications</td></tr>
-<tr><td>15 January 2027</td><td>Registration opens for Nullcon's capture-the-flag (CTF) hacking contests; the conference runs 27 to 28 February in Goa</td><td>Security trial</td></tr>
-<tr><td>Late January (last cycle)</td><td>Envision design contest at Srishti Manipal, Bangalore</td><td>HCI trial</td></tr>
-<tr><td>7 to 31 January 2027</td><td>Apply to Aalto's summer research program, with one recommendation letter</td><td>Summer internship</td></tr>
-<tr><td>31 January 2027</td><td>Apply to the Manipal International Summer School (5 to 16 July) only if it fits around your internship</td><td>Security or HCI trial</td></tr>
-<tr><td>By early February 2027</td><td>Decide whether to spend August to December 2027 abroad; MIT needs applications six months ahead</td><td>Applications</td></tr>
-<tr><td>February to April 2027</td><td>Apply to research internships: IISc labs and IIIT Bangalore's summer program</td><td>Summer internship</td></tr>
-<tr><td>15 to 30 March 2027</td><td>Google Summer of Code applications; start contributing to a project in February</td><td>Summer internship</td></tr>
-<tr><td>Every month</td><td>Check student postings at SAP, Bosch and Mercedes-Benz in Bangalore, and project calls on NITK's site</td><td>Summer internship</td></tr>
-<tr><td>August to December 2027</td><td>Campus placements, including offers for Practice School, MIT's final-semester industry placement</td><td>Placements</td></tr>
-<tr><td>September 2027</td><td>Sit the GRE and draft your core statement</td><td>Applications</td></tr>
-<tr><td>By October 2027</td><td>Finish the security and HCI trials; take IELTS at the campus centre</td><td>Trials, English test</td></tr>
-</tbody>
-</table>
-<h4 class="subhd">Summer 2027: a data or ML internship</h4>
+<section class="pane" data-pane="near-manipal" data-group="timeline">
+<div class="wrap">
+<h2>Help near Manipal, by prep step</h2>
+<p class="lead">You can do most of this prep from Manipal. The summer internship is the hard part: campus internship drives end in December, and large programs such as Google's closed in June 2026 (<a href="https://google.com/about/careers/applications/jobs/results/120997883141857990-software-engineering-intern">Google</a>). Dates marked "last cycle" are the latest published and will move for 2027, so check each page before you plan around it. The <a href="#calendar">calendar</a> puts the dates to act on in order.</p>
+<h3>Summer 2027: a data or ML internship</h3>
 <p>Use several routes at once, and aim for work on data pipelines or ML models that run on a cloud platform.</p>
 <table class="stack">
 <thead><tr><th>Route</th><th>Why it fits</th><th>When</th><th>How to apply</th></tr></thead>
@@ -1696,7 +1732,7 @@ main{padding:36px 0 40px}
 </table>
 <p>If nothing lands by April, ask an MIT faculty member for a summer project that deploys a data pipeline or ML model on a cloud platform. It meets the same goal.</p>
 <p>The summer also sets up your final semester, when MIT places students in industry for 4 to 6 months (<a href="https://smude.edu.in/mit/why/placements/practiceschool.html">Practice School</a>). Spending it at a German employer's Bangalore centre would also serve path 3.</p>
-<h4 class="subhd">Summer 2027: programs beyond Manipal</h4>
+<h3>Summer 2027: programs beyond Manipal</h3>
 <p>Three national or international programs serve the same goal. All are competitive, so apply to them alongside the routes above, not instead of them.</p>
 <table class="stack">
 <thead><tr><th>Program</th><th>What it is</th><th>When</th><th>Terms</th></tr></thead>
@@ -1706,7 +1742,7 @@ main{padding:36px 0 40px}
 <tr><td><a href="https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html">Google Summer of Code</a></td><td>A paid, remote project with an open-source organisation and its mentors; projects run about 90, 175 or 350 hours, and your code stays public (<a href="https://developers.google.com/open-source/gsoc/faq">Google</a>)</td><td>Applications 15 to 30 March 2027 (<a href="https://developers.google.com/open-source/gsoc/resources/downloads/GSoC2027Flyer.pdf">Google</a>); start contributing to a data or ML project in February</td><td>Open to students and open-source beginners aged 18 or over; up to two proposals, one accepted; paid after passing evaluations (<a href="https://developers.google.com/open-source/gsoc/faq">Google</a>)</td></tr>
 </tbody>
 </table>
-<h4 class="subhd">On campus, all year</h4>
+<h3>On campus, all year</h3>
 <p>One MIT team per field gives you months of hands-on work before you choose a track. MIT's student project teams take members from first to final year (<a href="https://www.manipal.edu/mit/mit-experience/mit-videos/major-student-projects.html">MIT</a>); ask each team how a third-year student can contribute for one semester.</p>
 <table class="stack">
 <thead><tr><th>Team</th><th>Field</th><th>What it does</th></tr></thead>
@@ -1717,8 +1753,8 @@ main{padding:36px 0 40px}
 <tr><td>VISION</td><td>HCI</td><td>Student project building an augmented reality headset and its apps (<a href="https://manipal.edu/mit/why/student-projects-manipal-university.html">MIT</a>)</td></tr>
 </tbody>
 </table>
-<h4 class="subhd">Security trial, near Manipal</h4>
-<p>A capture-the-flag (CTF) hacking contest with Cryptonite is a quick test of whether you enjoy the attacker's mindset. Pair it with the cloud security course above.</p>
+<h3>Security trial, near Manipal</h3>
+<p>A capture-the-flag (CTF) hacking contest with Cryptonite is a quick test of whether you enjoy the attacker's mindset. Pair it with the cloud security course in <a href="#plan-2027">Your 2027 plan</a>.</p>
 <table class="stack">
 <thead><tr><th>Option</th><th>What it is</th><th>When</th><th>Terms</th></tr></thead>
 <tbody>
@@ -1728,7 +1764,7 @@ main{padding:36px 0 40px}
 <tr><td><a href="https://summer.manipal.edu/index.php/courses/">Manipal International Summer School</a></td><td>Course: Real World Cryptography with TLS 1.3 and Rust</td><td>5 to 16 July 2027; apply by 31 January 2027 (<a href="https://summer.manipal.edu/">MAHE</a>)</td><td>INR 18,000 for Indian students; 40 hours of classes plus 40 of cultural program. The July dates clash with most internships, and the 2027 course list is not yet confirmed</td></tr>
 </tbody>
 </table>
-<h4 class="subhd">HCI trial, near Manipal</h4>
+<h3>HCI trial, near Manipal</h3>
 <p>Srishti Manipal, MAHE's design school in Bangalore, teaches interaction and experience design (<a href="https://srishtimanipalinstitute.in/?p=3617">Srishti Manipal</a>), and its student chapter of SIGCHI, the ACM's group for human-computer interaction, runs a yearly design contest.</p>
 <table class="stack">
 <thead><tr><th>Option</th><th>What it is</th><th>When</th><th>Terms</th></tr></thead>
@@ -1740,7 +1776,7 @@ main{padding:36px 0 40px}
 <tr><td><a href="https://summer.manipal.edu/index.php/courses/">Manipal International Summer School</a></td><td>Course: AI Playground, a lab on how people and AI work together</td><td>5 to 16 July 2027; apply by 31 January 2027</td><td>INR 18,000 for Indian students; same clash and caveat as above</td></tr>
 </tbody>
 </table>
-<h4 class="subhd">German from January 2027</h4>
+<h3>German from January 2027</h3>
 <p>Reaching B1 takes 350 to 650 hours of study by Goethe-Institut's estimate (<a href="https://www.goethe.de/resources/files/pdf328/mmb-brochure-2027-v10.pdf">Goethe Bangalore</a>). From January 2027 to autumn 2028, that is about 4 to 8 hours a week. Goethe-Institut's online 20-week course fits that pace: three levels back to back reach B1 by mid-2028.</p>
 <table class="stack">
 <thead><tr><th>Option</th><th>Format</th><th>Cost</th><th>Fit</th></tr></thead>
@@ -1751,7 +1787,7 @@ main{padding:36px 0 40px}
 </tbody>
 </table>
 <p>Take the Goethe-Zertifikat B1 exam in mid-2028; the certificate proves your level.</p>
-<h4 class="subhd">Closed for 2027 or a weak fit</h4>
+<h3>Closed for 2027 or a weak fit</h3>
 <ul>
 <li><strong>Science Academies' Summer Research Fellowship 2027</strong>, run from Bangalore: closed on 30 November 2026 (<a href="https://www.masaischool.com/blog/summer-research-fellowship-programme-2027/">Masai</a>).</li>
 <li><strong>Google Software Engineering Intern, Summer 2027</strong>, Bangalore: applications closed on 28 June 2026 (<a href="https://google.com/about/careers/applications/jobs/results/120997883141857990-software-engineering-intern">Google</a>).</li>
@@ -1759,12 +1795,62 @@ main{padding:36px 0 40px}
 <li><strong>NITK Surathkal's security internship</strong>, Mangalore: 6 to 8 weeks in person on the government's Information Security Education and Awareness project, for third-year computer science students, at Rs 10,000 a month. The last call found ran in September 2025, none was found for 2026, and you will be in your final year by the next one (<a href="https://www.l2.nitk.ac.in/document/attachments/8857/ISEA-Internship-Advertisement-September-2025.pdf">NITK</a>).</li>
 <li><strong>JNCASR Summer Research Fellowship 2027</strong>, Bangalore: open until 15 January 2027, but JNCASR is a science research centre, so it fits only if you find a computational project there (<a href="https://www.masaischool.com/blog/iisc-iiser-summer-internship-2027/">overview</a>).</li>
 </ul>
+<p class="next">Next: <a href="#calendar">Calendar and paperwork</a></p>
+</div>
+</section>
+
+<section class="pane" data-pane="calendar" data-group="timeline">
+<div class="wrap">
+<h2>Calendar and paperwork</h2>
+<p class="lead">The dates to act on, in order, from now to the start of your master's. Program dates are last cycle's, for a 2027 start; most programs repeat similar dates each year, so confirm each one in autumn 2027. Dates marked "last cycle" will move for 2027.</p>
+<h3>Dates to act on, in order</h3>
+<table class="stack cal">
+<thead><tr><th>When</th><th>What to do</th><th>Prep step</th></tr></thead>
+<tbody>
+<tr><td>Before December 2026 ends</td><td>Ask the placement office which summer internship drives are still to come</td><td>Internship</td></tr>
+<tr><td>Now to about 10 January (last cycle)</td><td>Apply to ACM India's Ascent research internship if a 2027 round opens</td><td>Internship</td></tr>
+<tr><td>January 2027</td><td>Start German A1: Goethe-Institut's online 20-week course or MAHE's certificate course</td><td>German</td></tr>
+<tr><td>January 2027</td><td>Take a timed GRE practice test; compare your courses with TUM's and HPI's lists; pick two professors for references</td><td>Applications</td></tr>
+<tr><td>Every month from January 2027</td><td>Check student postings at SAP, Bosch and Mercedes-Benz in Bangalore, and project calls on NITK's site</td><td>Internship</td></tr>
+<tr><td>7 to 31 January 2027</td><td>Apply to Aalto's summer research program, with one recommendation letter</td><td>Internship</td></tr>
+<tr><td>15 January 2027</td><td>Registration opens for Nullcon's capture-the-flag (CTF) hacking contests; the conference runs 27 to 28 February in Goa</td><td>Security trial</td></tr>
+<tr><td>Late January (last cycle)</td><td>Envision design contest at Srishti Manipal, Bangalore</td><td>HCI trial</td></tr>
+<tr><td>31 January 2027</td><td>Apply to the Manipal International Summer School (5 to 16 July) only if it fits around your internship</td><td>Security or HCI trial</td></tr>
+<tr><td>By early February 2027</td><td>Decide whether to spend August to December 2027 abroad; MIT needs applications six months ahead</td><td>Applications</td></tr>
+<tr><td>February to April 2027</td><td>Apply to research internships: IISc labs and IIIT Bangalore's summer program</td><td>Internship</td></tr>
+<tr><td>15 to 30 March 2027</td><td>Google Summer of Code applications; start contributing to a project in February</td><td>Internship</td></tr>
+<tr><td>July 2027</td><td>Start German A2 on Goethe-Institut's online course</td><td>German</td></tr>
+<tr><td>August to December 2027</td><td>Campus placements, including offers for Practice School, MIT's final-semester industry placement</td><td>Placements</td></tr>
+<tr><td>September 2027</td><td>Sit the GRE and draft your core statement</td><td>Applications</td></tr>
+<tr><td>September 2027</td><td>Bitkom publishes its count of unfilled IT jobs in Germany; check it before you apply, and lean toward or away from Germany to match</td><td>Applications</td></tr>
+<tr><td>September to December 2027</td><td>Take the dMAT, apply for the APS certificate (about 4 to 8 weeks) and settle your shortlist</td><td>Paperwork</td></tr>
+<tr><td>By October 2027</td><td>Finish the security and HCI trials; take IELTS at the campus centre</td><td>Trials, English test</td></tr>
+<tr><td>Early October 2027</td><td>Polytechnique × HEC, first of four rounds; last cycle's rounds closed on 7 October, 26 November, 17 February and 28 April (<a href="https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions">HEC</a>)</td><td>Applications</td></tr>
+<tr><td>October to 1 December 2027</td><td>Toronto MSc Applied Computing; fall 2028 applications open in October (<a href="https://mscac.utoronto.ca/faq">MScAC</a>)</td><td>Applications</td></tr>
+<tr><td>Late October 2027 to 31 January 2028</td><td>28DIGITAL, first period, for applicants who need a visa; last cycle ran 29 October to 31 January (<a href="https://www.aalto.fi/en/study-options/data-science-ict-innovation">Aalto</a>)</td><td>Applications</td></tr>
+<tr><td>By 1 December 2027</td><td>VU Amsterdam, if you want its scholarship; the scholarship form follows by 1 February (<a href="https://vu.nl/scholarships">VU Amsterdam</a>)</td><td>Applications</td></tr>
+<tr><td>December 2027 to early January 2028</td><td>Aalto CCIS; last cycle ran 7 December to 5 January, with the scholarship on the same form (<a href="https://www.aalto.fi/en/study-at-aalto/applying-to-masters-programmes">Aalto</a>)</td><td>Applications</td></tr>
+<tr><td>January 2028</td><td>Start German B1 on Goethe-Institut's online course</td><td>German</td></tr>
+<tr><td>Mid-January 2028</td><td>Erasmus Mundus Data Engineering and AI, scholarship round; last cycle closed on 13 January 2026 (<a href="https://deai.ulb.be/home/students/admission/">DEAI</a>)</td><td>Applications</td></tr>
+<tr><td>1 February to 31 March 2028</td><td>TUM Data Engineering and Analytics: TUM's advised window for applicants who need a visa; the final deadline is 31 May (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td><td>Applications</td></tr>
+<tr><td>1 April 2028</td><td>VU Amsterdam Business Analytics: deadline for non-EU applicants (<a href="https://vu.nl/en/education/more-about/apply-masters-programme">VU Amsterdam</a>)</td><td>Applications</td></tr>
+<tr><td>1 April to 1 June 2028</td><td>HPI Computer Science, through the University of Potsdam (<a href="https://www.uni-potsdam.de/en/studium/application-enrollment/application-master.html">Potsdam</a>)</td><td>Applications</td></tr>
+<tr><td>By 1 May 2028</td><td>Twente Business Information Technology: deadline for non-EU applicants (<a href="https://www.utwente.nl/en/education/master/programmes/business-information-technology/masters-structure/factsheet/">Twente</a>); its scholarship closes around 1 April (<a href="https://www.scholars4dev.com/2026/10/21/masters-scholarships-for-non-eu-students-at-university-of-twente/">Scholars4dev</a>)</td><td>Applications</td></tr>
+<tr><td>By 15 May 2028</td><td>Mannheim Business Informatics; proof of English by 15 August (<a href="https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo_en.pdf">Mannheim</a>)</td><td>Applications</td></tr>
+<tr><td>6 to 12 weeks after you apply to TUM</td><td>TUM's first answer: admission, rejection or an invitation to its written test (<a href="https://www.tum.de/fileadmin/user_upload_87/ge28fot/Pavla_22_03_How_Do_I_Apply_Master_abWS24.pdf">TUM</a>)</td><td>Applications</td></tr>
+<tr><td>Mid-2028</td><td>Take the Goethe-Zertifikat B1 exam; the certificate proves your level</td><td>German</td></tr>
+<tr><td>June to September 2028</td><td>Proof of funds, visa and housing, if you will study abroad</td><td>Moving</td></tr>
+<tr><td>July 2028</td><td>Compare your offers and choose your path: see <a href="#timeline">The July 2028 decision</a></td><td>Decision</td></tr>
+<tr><td>July to September 2028</td><td>TUM written test, if invited; the 2026 test was on 20 August (<a href="https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics">TUM</a>)</td><td>Applications</td></tr>
+<tr><td>September or October 2028</td><td>Your master's starts, if you take path 1</td><td>Moving</td></tr>
+</tbody>
+</table>
 
 <h3>Paperwork that takes time</h3>
 <ul>
 <li><strong>English test:</strong> Twente asks for IELTS 6.5 or higher (<a href="https://www.studyinnl.org/dutch-education/studies/business-information-technology-890">Study in NL</a>); aim above that. MIT's Department of Humanities &amp; Management hosts an IELTS centre, run with IDP and open only to MAHE students (<a href="https://www.manipal.edu/news-and-events/news/manipal-academy-of-higher-education-first-university-in-india-t">MAHE</a>); the nearest public centre is IDP's in Mangaluru (<a href="https://ielts.org/test-centres/idp-education-india-mangaluru-yenepoya-belmatta">IELTS</a>).</li>
 <li><strong>APS certificate for Germany:</strong> the check Germany uses to verify Indian degrees; mandatory for Indian applicants and takes about 4–8 weeks (<a href="https://www.studyineurope.eu/study-in-germany/for-indian-students/aps-certificate/">Study in Europe</a>). From summer semester 2027, Indian master's applicants with engineering, commerce or business degrees, your B.Tech included, must also take the Digital Master Test, dMAT (<a href="https://thepienews.com/germany-adds-new-test-to-pre-visa-checks-for-indian-masters-applicants/">The PIE News</a>). It is not a pass/fail bar, but the score becomes part of your APS file (<a href="https://thepienews.com/germany-says-new-dmat-will-not-be-a-pass-fail-barrier-for-indian-students/">The PIE News</a>).</li>
-<li><strong>Deadlines:</strong> see the application calendar above, and confirm every 2028 deadline in autumn 2027.</li>
+<li><strong>Deadlines:</strong> see the calendar above, and confirm every 2028 deadline in autumn 2027.</li>
 <li><strong>German job market check:</strong> Bitkom, Germany's digital industry association, publishes its count of unfilled IT jobs each September; in 2026 it found 79,000, down from 149,000 in 2023 (<a href="https://www.bitkom.org/Presse/Presseinformation/IT-Fachkraeftemangel-hat-sich-in-den-letzten-drei-Jahren-halbiert">Bitkom</a>). Check the 2027 figure before you apply in November 2027, and move applications toward or away from Germany to match.</li>
 </ul>
 <p class="next">Next: <a href="#sources">Sources and method</a></p>
@@ -1794,7 +1880,7 @@ main{padding:36px 0 40px}
 <li><strong>Pay in the field tabs:</strong> gross yearly salaries read in December 2026. Germany: get in IT for starting pay with a master's where it publishes the role, and jobvector for averages and experienced pay. Netherlands: PayScale. India: AmbitionBox figures as read by named publishers, filled in from PayScale and course providers where AmbitionBox gave no split. Most come from people reporting their own pay, so they show ranges, not offers; where no reliable figure exists, the table says so.</li>
 <li><strong>Sub-area outlooks in the field tabs:</strong> judgments that combine posting data, survey findings and regulation dates; they show direction, not precise growth rates.</li>
 <li><strong>Employer examples:</strong> companies known to run the relevant teams in the named cities as of late 2026; starting points for research, not endorsements or vacancies.</li>
-<li><strong>Applications (Programs and Timeline tabs):</strong> tests, references, written pieces, course checks, deadlines and scholarships were read on 18 December 2026 from each program's admissions pages or admission regulations. Dates are for a 2027 start, the latest published. Summer programs and MIT's study-abroad rules come from the organisers' and MIT's own pages.</li>
+<li><strong>Applications (What applications ask for, Your 2027 plan and the calendar):</strong> tests, references, written pieces, course checks, deadlines and scholarships were read on 18 December 2026 from each program's admissions pages or admission regulations. Dates are for a 2027 start, the latest published. Summer programs and MIT's study-abroad rules come from the organisers' and MIT's own pages.</li>
 <li><strong>Help near Manipal (Timeline tab):</strong> checked on 17 December 2026 against each organisation's own pages, within Manipal, Udupi, Mangalore and Bangalore, plus Nullcon in Goa and online German courses. Job-board listings were left out, because none could be confirmed on the company's own site.</li>
 <li><strong>Example weeks:</strong> composites written to show typical work; none describes a real person.</li>
 </ul>
@@ -1984,9 +2070,7 @@ main{padding:36px 0 40px}
 <script>{
 const panes=[...document.querySelectorAll('.pane')];
 const mainTabs=[...document.querySelectorAll('#main-tabs a')];
-const subBar=document.getElementById('field-tabs');
-const subTabs=[...subBar.querySelectorAll('a')];
-const navs=document.querySelector('.navs');
+const subBars=[...document.querySelectorAll('.navs .sub')];
 const names=panes.map(p=>p.dataset.pane);
 function mark(list,target,row){for(const t of list){const on=t.getAttribute('href')==='#'+target;t.classList.toggle('on',on);if(on){t.setAttribute('aria-current','page');row.scrollLeft=Math.max(0,t.offsetLeft-row.offsetLeft-24)}else t.removeAttribute('aria-current')}}
 function show(jump){
@@ -1995,14 +2079,66 @@ let h=location.hash.slice(1);if(alias[h])h=alias[h];
 const n=names.includes(h)?h:'summary';
 const pane=panes.find(p=>p.dataset.pane===n);
 for(const p of panes)p.classList.toggle('on',p===pane);
-const inFields=pane.dataset.group==='fields';
-subBar.hidden=!inFields;
-mark(mainTabs,inFields?'fields':n,document.getElementById('main-tabs'));
-if(inFields)mark(subTabs,n,subBar.querySelector('nav'));
+const g=pane.dataset.group;
+for(const b of subBars){const on=b.dataset.group===g;b.hidden=!on;if(on)mark([...b.querySelectorAll('a')],n,b.querySelector('nav'))}
+mark(mainTabs,g||n,document.getElementById('main-tabs'));
 if(jump)window.scrollTo(0,0);
 }
 addEventListener('hashchange',()=>show(true));
 show(!!location.hash);
+}</script>
+<script>{
+const navs=document.querySelector('.navs');
+const toc=document.createElement('nav');toc.id='toc';toc.setAttribute('aria-label','On this tab');document.body.appendChild(toc);
+const jump=document.createElement('div');jump.id='jump';jump.hidden=true;
+jump.innerHTML='<div class="jp" id="jump-panel" hidden><p>On this tab</p><ol></ol></div><div class="jbtns"><button type="button" class="js" aria-expanded="false" aria-controls="jump-panel">Sections</button><button type="button" class="jt">Top</button></div>';
+document.body.appendChild(jump);
+const panel=jump.querySelector('.jp'),jsBtn=jump.querySelector('.js'),jtBtn=jump.querySelector('.jt');
+const MIN=4,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let heads=[],pane=null,otab=null;
+const off=()=>getComputedStyle(navs).position==='sticky'?navs.offsetHeight:0;
+const esc=t=>t.replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;');
+const items=()=>heads.map((h,i)=>'<li><button type="button" data-i="'+i+'">'+esc(h.textContent)+'</button></li>').join('');
+function closePanel(){panel.hidden=true;jsBtn.setAttribute('aria-expanded','false')}
+function go(h){scrollTo({top:Math.max(0,h.getBoundingClientRect().top+scrollY-off()-10),behavior:reduce?'auto':'smooth'});h.setAttribute('tabindex','-1');h.focus({preventScroll:true});closePanel()}
+function toTop(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function build(){
+pane=document.querySelector('.pane.on');
+heads=pane?[...pane.querySelectorAll('h3')]:[];
+const has=heads.length>=MIN;
+document.body.classList.toggle('has-toc',has);
+otab=has?pane.querySelector('.otab'):null;
+if(has&&!otab){otab=document.createElement('nav');otab.className='otab';otab.setAttribute('aria-label','On this tab');otab.innerHTML='<p>On this tab</p><ol>'+items()+'</ol>';(pane.querySelector('.lead')||pane.querySelector('h2')).after(otab)}
+toc.innerHTML=has?'<p>On this tab</p><ol>'+items()+'</ol><button type="button" class="top">Back to top</button>':'';
+panel.querySelector('ol').innerHTML=has?items():'';
+jsBtn.hidden=!has;closePanel();place();spy();
+}
+function place(){
+if(!document.body.classList.contains('has-toc')||!pane)return;
+const w=pane.querySelector('.wrap'),r=w.getBoundingClientRect(),pad=parseFloat(getComputedStyle(w).paddingLeft),t=off()+28;
+toc.style.left=(r.right-pad-212)+'px';toc.style.top=t+'px';toc.style.maxHeight='calc(100vh - '+(t+20)+'px)';
+}
+function spy(){
+const line=off()+90;let cur=-1;
+heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=line)cur=i});
+for(const b of document.querySelectorAll('#toc button[data-i],#jump button[data-i]'))b.classList.toggle('on',+b.dataset.i===cur);
+const tall=!!pane&&pane.offsetHeight>innerHeight*1.6;
+const past=otab&&otab.offsetParent?otab.getBoundingClientRect().bottom<0:scrollY>innerHeight*.8;
+jump.hidden=!(tall&&past);if(jump.hidden)closePanel();
+}
+document.addEventListener('click',e=>{
+if(!panel.hidden&&!e.target.closest('#jump'))closePanel();
+const b=e.target.closest('button');if(!b)return;
+if(b.dataset.i!==undefined&&b.closest('#toc,.otab,#jump')){go(heads[+b.dataset.i]);return}
+if(b===jtBtn||(b.classList.contains('top')&&b.closest('#toc'))){toTop();return}
+if(b===jsBtn){const open=panel.hidden;panel.hidden=!open;jsBtn.setAttribute('aria-expanded',String(open))}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){closePanel();jsBtn.focus()}});
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;spy()})}},{passive:true});
+addEventListener('resize',()=>{place();spy()});
+addEventListener('hashchange',()=>setTimeout(build,0));
+build();
+if(document.fonts)document.fonts.ready.then(()=>{place();spy()});
 }</script>
 </body>
 </html>
