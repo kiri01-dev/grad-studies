@@ -88,9 +88,21 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 10px}th{
 .navs .sub .tabs a.on{background:#fff;color:var(--sky);font-weight:700;box-shadow:0 1px 4px rgba(15,20,25,.25)}
 .navs .sub .tabs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .sub .sep{flex:0 0 1px;align-self:stretch;background:rgba(255,255,255,.5);margin:4px 8px}
-@media(max-width:760px){.navs .sub .tabs{padding:8px 0 10px}.navs .sub .tabs a{padding:6px 11px}.sub .sep{display:none}}
+@media(max-width:760px){
+#main-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-left:0;gap:0}
+#main-tabs .sep{display:none}
+#main-tabs a.aux{grid-row:1;justify-self:start;font-size:13.5px;padding:9px 0 5px;margin-left:0}
+#main-tabs a.aux:first-child{grid-column:1/3}
+#main-tabs a.aux.end{grid-column:3/5;justify-self:end;margin-left:0}
+#main-tabs a.core{grid-row:2;text-align:center;font-size:15.5px;padding:11px 2px 10px}
+.navs .sub .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-left:0;padding:10px 0 12px;align-items:stretch}
+.navs .sub .tabs a{display:flex;align-items:center;font-size:14px;line-height:1.25;padding:8px 10px;border:1px solid rgba(255,255,255,.55);border-radius:10px}
+.navs .sub .tabs a.on{border-color:#fff}
+.sub .sep{display:none}
+}
+@media(max-width:360px){#main-tabs a.core{font-size:14px;letter-spacing:0;padding:11px 0 10px}}
+@media(max-width:340px){#main-tabs a.core{font-size:13px}.navs .sub .tabs a{font-size:13.5px}}
 @media(min-width:900px){.navs{position:sticky;top:0;z-index:5}}
-@media(max-width:760px){.tabs a{padding:12px 10px 10px}#main-tabs a.core{font-size:16px;padding:14px 11px 11px}#main-tabs a.aux{font-size:13.5px;padding-top:15px}#main-tabs a.end{margin-left:6px}#main-tabs .sep{margin:12px 6px}}
 </style>
 <div class="navs">
 <div class="wrap topbar">
