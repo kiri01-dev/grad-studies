@@ -28,33 +28,35 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 10px}th{
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
-.otab{margin:20px 0 4px;padding:12px 16px 14px;background:var(--p1);border-radius:10px;max-width:880px}
-.otab>p{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--mu)}
+.otab{margin:22px 0 4px;padding:12px 16px 14px;background:#eef3ff;border:2px solid var(--sky);border-radius:12px;max-width:880px}
+.otab>p{margin:0 0 9px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sky)}
 .otab ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:none}
 .otab li{margin:0}
-.otab button{font:inherit;font-size:14.5px;line-height:1.3;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:6px 12px;cursor:pointer;text-align:left}
-.otab button:hover{border-color:var(--sky);color:var(--sky)}
+.otab button{font:inherit;font-size:14.5px;font-weight:600;line-height:1.3;color:var(--sky);background:#fff;border:1.5px solid var(--sky);border-radius:999px;padding:6px 13px;cursor:pointer;text-align:left}
+.otab button:hover{background:var(--sky);color:#fff}
 #toc{display:none}
-#toc>p{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--mu)}
-#toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
-#toc li{margin:0}
-#toc ol button{display:block;width:100%;font:inherit;font-size:14px;line-height:1.35;color:var(--mu);background:none;border:0;border-left:3px solid transparent;margin-left:-2px;padding:6px 0 6px 12px;text-align:left;cursor:pointer}
-#toc ol button:hover{color:var(--ink)}
-#toc ol button.on{color:var(--ink);font-weight:600;border-left-color:var(--pk)}
-#toc .top{font:inherit;font-size:14px;color:var(--sky);background:none;border:0;padding:0;margin-top:14px;cursor:pointer}
-@media(min-width:1200px){body.has-toc .pane.on>.wrap{padding-right:calc(clamp(16px,4vw,40px) + 244px)}body.has-toc .otab{display:none}body.has-toc #toc{display:block;position:fixed;width:212px;overflow-y:auto;z-index:4}}
+#toc>p{margin:0 0 8px 4px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sky)}
+#toc ol{list-style:none;margin:0;padding:0;counter-reset:sec}
+#toc li{margin:0 0 2px;counter-increment:sec}
+#toc ol button{position:relative;display:block;width:100%;font:inherit;font-size:14.5px;font-weight:500;line-height:1.35;color:var(--ink);background:none;border:0;border-radius:8px;padding:7px 8px 7px 31px;text-align:left;cursor:pointer}
+#toc ol button::before{content:counter(sec);position:absolute;left:8px;top:7px;width:16px;text-align:center;font-size:13px;font-weight:700;color:var(--sky)}
+#toc ol button:hover{background:#dbe6fb}
+#toc ol button.on{background:var(--sky);color:#fff;font-weight:700}
+#toc ol button.on::before{color:#fff}
+#toc .top{display:block;font:inherit;font-size:14px;font-weight:600;color:var(--sky);background:none;border:0;padding:0;margin:10px 0 0 8px;cursor:pointer}
+@media(min-width:1200px){body.has-toc .pane.on>.wrap{padding-right:calc(clamp(16px,4vw,40px) + 244px)}body.has-toc .otab{display:none}body.has-toc #toc{display:block;position:fixed;width:212px;overflow-y:auto;z-index:4;background:#eef3ff;border:2px solid var(--sky);border-radius:12px;padding:14px 10px 12px}}
 #jump{position:fixed;right:14px;bottom:14px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #jump[hidden]{display:none}
 #jump .jbtns{display:flex;gap:8px}
-#jump .jbtns button{font:inherit;font-size:14.5px;font-weight:600;color:#fff;background:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:9px 16px;box-shadow:0 2px 10px rgba(15,20,25,.22);cursor:pointer}
-#jump .jbtns .jt{background:#fff;color:var(--ink);border-color:var(--rule)}
-#jump .jp{background:#fff;border:1px solid var(--rule);border-radius:12px;box-shadow:0 6px 24px rgba(15,20,25,.18);padding:10px 6px;max-height:60vh;overflow:auto;width:min(310px,calc(100vw - 28px))}
+#jump .jbtns button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--sky);border:1.5px solid var(--sky);border-radius:999px;padding:10px 18px;box-shadow:0 3px 12px rgba(29,78,216,.35);cursor:pointer}
+#jump .jbtns .jt{background:#fff;color:var(--sky)}
+#jump .jp{background:#fff;border:2px solid var(--sky);border-radius:12px;box-shadow:0 6px 24px rgba(15,20,25,.2);padding:10px 6px;max-height:60vh;overflow:auto;width:min(310px,calc(100vw - 28px))}
 #jump .jp[hidden]{display:none}
-#jump .jp p{margin:0 10px 6px;font-size:13.5px;font-weight:600;color:var(--mu)}
+#jump .jp p{margin:0 10px 6px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sky)}
 #jump .jp ol{list-style:none;margin:0;padding:0}
 #jump .jp li{margin:0}
 #jump .jp button{display:block;width:100%;font:inherit;font-size:15px;line-height:1.35;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;color:var(--ink);cursor:pointer}
-#jump .jp button.on{background:var(--p1);font-weight:600}
+#jump .jp button.on{background:var(--sky);color:#fff;font-weight:700}
 @media(min-width:1200px){body.has-toc #jump{display:none}}
 @media print{#toc,#jump,.otab{display:none!important}}
 </style>
@@ -77,11 +79,16 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 10px}th{
 #main-tabs a.aux.on{color:var(--ink);font-weight:600}
 #main-tabs a.end{margin-left:auto}
 #main-tabs .sep{flex:0 0 1px;background:var(--rule);margin:14px 10px}
-.sub{border-top:1px solid var(--rule);background:var(--p1)}
+.sub{background:var(--sky)}
 .sub[hidden]{display:none}
-.sub a{font-size:14.5px;padding:11px 10px 9px}
-.sub a.all{color:var(--ink);font-weight:650;font-size:15px}
-.sub .sep{flex:0 0 1px;background:#b9c1cc;margin:9px 10px}
+.navs .sub .tabs{gap:4px 2px;padding:8px 0;margin-left:-10px;align-items:center;flex-wrap:wrap;white-space:normal;overflow:visible}
+.navs .sub .tabs a{color:#fff;font-size:14.5px;font-weight:500;padding:7px 10px;border:0;border-radius:999px}
+.navs .sub .tabs a:hover{background:rgba(255,255,255,.18);color:#fff}
+.navs .sub .tabs a.all{font-weight:700}
+.navs .sub .tabs a.on{background:#fff;color:var(--sky);font-weight:700;box-shadow:0 1px 4px rgba(15,20,25,.25)}
+.navs .sub .tabs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sub .sep{flex:0 0 1px;align-self:stretch;background:rgba(255,255,255,.5);margin:4px 8px}
+@media(max-width:760px){.navs .sub .tabs{padding:8px 0 10px}.navs .sub .tabs a{padding:6px 11px}.sub .sep{display:none}}
 @media(min-width:900px){.navs{position:sticky;top:0;z-index:5}}
 @media(max-width:760px){.tabs a{padding:12px 10px 10px}#main-tabs a.core{font-size:16px;padding:14px 11px 11px}#main-tabs a.aux{font-size:13.5px;padding-top:15px}#main-tabs a.end{margin-left:6px}#main-tabs .sep{margin:12px 6px}}
 </style>
@@ -2091,7 +2098,7 @@ show(!!location.hash);
 const navs=document.querySelector('.navs');
 const toc=document.createElement('nav');toc.id='toc';toc.setAttribute('aria-label','On this tab');document.body.appendChild(toc);
 const jump=document.createElement('div');jump.id='jump';jump.hidden=true;
-jump.innerHTML='<div class="jp" id="jump-panel" hidden><p>On this tab</p><ol></ol></div><div class="jbtns"><button type="button" class="js" aria-expanded="false" aria-controls="jump-panel">Sections</button><button type="button" class="jt">Top</button></div>';
+jump.innerHTML='<div class="jp" id="jump-panel" hidden><p>Jump to a section</p><ol></ol></div><div class="jbtns"><button type="button" class="js" aria-expanded="false" aria-controls="jump-panel">Sections</button><button type="button" class="jt">&uarr; Top</button></div>';
 document.body.appendChild(jump);
 const panel=jump.querySelector('.jp'),jsBtn=jump.querySelector('.js'),jtBtn=jump.querySelector('.jt');
 const MIN=4,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2108,8 +2115,8 @@ heads=pane?[...pane.querySelectorAll('h3')]:[];
 const has=heads.length>=MIN;
 document.body.classList.toggle('has-toc',has);
 otab=has?pane.querySelector('.otab'):null;
-if(has&&!otab){otab=document.createElement('nav');otab.className='otab';otab.setAttribute('aria-label','On this tab');otab.innerHTML='<p>On this tab</p><ol>'+items()+'</ol>';(pane.querySelector('.lead')||pane.querySelector('h2')).after(otab)}
-toc.innerHTML=has?'<p>On this tab</p><ol>'+items()+'</ol><button type="button" class="top">Back to top</button>':'';
+if(has&&!otab){otab=document.createElement('nav');otab.className='otab';otab.setAttribute('aria-label','On this tab');otab.innerHTML='<p>Jump to a section</p><ol>'+items()+'</ol>';(pane.querySelector('.lead')||pane.querySelector('h2')).after(otab)}
+toc.innerHTML=has?'<p>Jump to a section</p><ol>'+items()+'</ol><button type="button" class="top">&uarr; Back to top</button>':'';
 panel.querySelector('ol').innerHTML=has?items():'';
 jsBtn.hidden=!has;closePanel();place();spy();
 }
